@@ -1,0 +1,11 @@
+import { BRAND_NAME } from "@/lib/brand";
+import { ContactBlock, Crumbs, H1 } from "@/components/ui";
+import { meta } from "@/lib/site";
+export const metadata = meta({ title: "Privacy Policy", path: "/privacy-policy/", description: `How ${BRAND_NAME} collects, uses and protects the details you send through our quote and call request forms, and how to ask us to delete them.` });
+export default function Page() { return (<div className="wrap" style={{ paddingBottom: 100 }}><Crumbs items={[["Privacy policy", "/privacy-policy/"]]} /><div className="prose"><H1>Privacy policy</H1><p className="lead" style={{ marginTop: 20 }}>We collect only what we need to answer your request.</p>
+  <h2>What we collect</h2><p>When you use a form, we receive the details you enter. These can include your name, email, phone number, company, delivery country, postcode, shipping address for samples, product details and preferred call time. We also receive the name of the website or search tool that brought you here and the first page you opened, which your browser keeps only until you close the tab. Our hosting provider may also process technical data, such as your IP address, to run and protect the site.</p>
+  <h2>How we use it</h2><p>We use your details to prepare a quote, arrange a call, fulfil an order, answer questions and see which channels bring enquiries. For people in the UK, our legal basis is taking steps at your request before a contract, performing a contract, or our legitimate interest in answering enquiries.</p>
+  <h2>Who receives it</h2><p>We use service providers for hosting, email delivery and shipping. They process your details for us. We do not sell your personal information. We are based in the United States, so details sent from the UK are handled outside the UK.</p>
+  <h2>Cookies</h2><p>This website does not set advertising or analytics cookies.</p>
+  <h2>How long we keep it</h2><p>We keep enquiries for as long as we need them to deal with your request or order and to meet legal duties.</p>
+  <h2>Your choices</h2><p>You can ask to see, correct or delete your details by contacting us. People in the UK can also complain to the Information Commissioner’s Office.</p><ContactBlock /></div></div>); }

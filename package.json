@@ -1,0 +1,39 @@
+{
+  "name": "youcustomboxes-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "theme": "astryx theme build theme/ycb.ts",
+    "prebuild": "node scripts/images.mjs",
+    "predev": "node scripts/images.mjs",
+    "typecheck": "tsc --noEmit",
+    "postbuild": "node scripts/astryx-css.mjs --check && node scripts/missing-data.mjs && node scripts/video-docs.mjs",
+    "video-docs": "node scripts/video-docs.mjs",
+    "missing": "node scripts/missing-data.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "css": "node scripts/astryx-css.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.33",
+    "@astryxdesign/theme-neutral": "^0.7.33",
+    "@stylexjs/stylex": "^0.19.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.33",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.35",
+    "typescript": "^5"
+  }
+}
