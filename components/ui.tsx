@@ -5,6 +5,7 @@ import { LinkButton } from "./link-button";
 import { Card } from "@astryxdesign/core/Card";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Glyph } from "./glyph";
+import { hasTemplate } from "@/lib/box-templates";
 import { DataTable } from "./data-table";
 import type { Faq, Product } from "@/lib/products";
 import type { Guide } from "@/lib/guides";
@@ -48,12 +49,14 @@ export function Faqs({ faqs, title = "Questions buyers ask" }: { faqs: Faq[]; ti
     </div>
   );
 }
+/** Address that opens the design in a product picture in the box designer. Labels, cards and other flat items have none. */
+export const designUrl = (slug: string) => (hasTemplate(slug) ? `/tools/box-designer/?product=${slug}&design=1` : undefined);
 /** Photo card. The heading holds a real text link that covers the whole card, so search engines read the link text. */
-export function PhotoCard({ href, src, alt, sizes, title, text, level: H = "h3" }: { href: string; src: string; alt: string; sizes: string; title: string; text?: string; level?: "h2" | "h3" }) {
+export function PhotoCard({ href, src, alt, sizes, title, text, make, level: H = "h3" }: { href: string; src: string; alt: string; sizes: string; title: string; text?: string; /** Opens the design in the picture in the box designer. */ make?: string; level?: "h2" | "h3" }) {
   return (
     <Card padding={0} className="pcard" height="100%">
       <div className="ph"><Pic src={src} alt={alt} width={1000} height={1000} sizes={sizes} /></div>
-      <div className="pt"><H className="d3"><Link href={href} prefetch={false}>{title}</Link></H>{text && <p>{text}</p>}</div>
+      <div className="pt"><H className="d3"><Link href={href} prefetch={false}>{title}</Link></H>{text && <p>{text}</p>}{make && <Link className="mk" href={make} prefetch={false} rel="nofollow" aria-label={`Customize the ${title} design`}><Glyph name="pen" />Customize</Link>}</div>
     </Card>
   );
 }
@@ -61,7 +64,7 @@ export function PhotoCard({ href, src, alt, sizes, title, text, level: H = "h3" 
 export function ProductGrid({ items, rail }: { items: Product[]; rail?: boolean }) {
   return (
     <div className={rail ? "grid rail" : "grid"}>
-      {items.map((p) => <PhotoCard key={p.slug} href={`/product/${p.slug}/`} src={img(p.slug)} alt={`${p.name} printed with a sample brand design`} sizes="(max-width:640px) 46vw, (max-width:1000px) 31vw, 296px" title={p.name} text={p.uses.slice(0, 2).join(", ")} />)}
+      {items.map((p) => <PhotoCard key={p.slug} href={`/product/${p.slug}/`} src={img(p.slug)} alt={`${p.name} printed with a sample brand design`} sizes="(max-width:640px) 46vw, (max-width:1000px) 31vw, 296px" title={p.name} text={p.uses.slice(0, 2).join(", ")} make={designUrl(p.slug)} />)}
     </div>
   );
 }

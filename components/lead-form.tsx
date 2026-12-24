@@ -21,6 +21,7 @@ type Group = { name: string; items: { slug: string; name: string }[] };
 type Values = Partial<Record<Key, string>>;
 const ZONES: [string, string][] = [["America/New_York", "US Eastern"], ["America/Chicago", "US Central"], ["America/Denver", "US Mountain"], ["America/Los_Angeles", "US Pacific"], ["Europe/London", "United Kingdom"]];
 const TIMES = ["9 to 11 am", "11 am to 1 pm", "1 to 3 pm", "3 to 5 pm", "5 to 7 pm"];
+const QUANTITIES = ["Under 250", "250", "500", "1,000", "2,500", "5,000+"];
 const UNSURE = "Not sure, please advise";
 const NEED: Partial<Record<Key, string>> = { product: "Choose a product, or pick “Not sure”.", quantity: "Choose a quantity. A rough number is fine.", name: "Enter your name.", email: "Enter an email address, like name@company.com.", phone: "Enter a phone number so we can call you.", date: "Choose a day.", time: "Choose a time." };
 const day = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` as `${number}-${number}-${number}`;
@@ -44,7 +45,10 @@ function Form({ mode, groups = NO_GROUPS }: Props) {
   // Prefill from the box builder or a product page. Done after load so the page itself stays static.
   useEffect(() => {
     const q = new URLSearchParams(location.search), next: Values = {};
-    for (const k of ["l", "w", "h", "notes"] as const) { const x = q.get(k); if (x) next[k] = x; }
+    for (const k of ["l", "w", "h", "notes", "finish"] as const) { const x = q.get(k); if (x) next[k] = x; }
+    const many = q.get("quantity"); if (many && QUANTITIES.includes(many)) next.quantity = many;
+    // The box designer leaves the link to the design in this tab only, so it never appears in an address or a server log.
+    if (q.get("from") === "designer") try { const x = sessionStorage.getItem("boxquent-quote"); if (x?.startsWith(`${location.origin}/tools/box-designer/#d=`)) next.design = x; } catch { /* storage is blocked */ }
     const unit = q.get("unit"); if (unit && ["in", "mm", "cm"].includes(unit)) next.unit = unit;
     const p = groups.flatMap((g) => g.items).find((x) => x.slug === q.get("product")); if (p) next.product = p.name;
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone, z = ZONES.find(([id]) => id === tz);
@@ -130,7 +134,7 @@ function Form({ mode, groups = NO_GROUPS }: Props) {
           {step === 0 && <fieldset><legend tabIndex={-1}>What do you need?</legend><div className="fg">
             <div className="f" data-k="product"><Pick label="Product" placeholder="Choose a box or print item" {...pick("product")}
               options={[UNSURE, ...groups.map((g) => ({ title: g.name, options: g.items.map((p) => p.name) }))]} /></div>
-            {chips("quantity", "Quantity", ["Under 250", "250", "500", "1,000", "2,500", "5,000+"])}
+            {chips("quantity", "Quantity", QUANTITIES)}
             <div className="f t"><TextInput label="Length" inputMode="decimal" {...field("l")} /></div>
             <div className="f t"><TextInput label="Width" inputMode="decimal" {...field("w")} /></div>
             <div className="f t"><TextInput label="Depth" inputMode="decimal" {...field("h")} /></div>
@@ -141,7 +145,7 @@ function Form({ mode, groups = NO_GROUPS }: Props) {
             {chips("material", "Material", ["Please advise", "White card", "Kraft", "Corrugated", "Rigid"], "Optional")}
             <div className="f"><span className="lab">Finish <small>Optional, choose any</small></span>
               <ToggleButtonGroup label="Finish" type="multiple" value={v.finish ? v.finish.split(", ") : []} onChange={(x) => set("finish")(Array.isArray(x) ? x.join(", ") : "")} className="chips">{["Matte", "Gloss", "Foil", "Embossing", "Spot UV", "Window", "Insert"].map((x) => <ToggleButton key={x} value={x} label={x} />)}</ToggleButtonGroup></div>
-            <div className="f"><TextArea label="About your product" isOptional rows={4} htmlMaxLength={2000} placeholder="For example: 8 oz candle jar, 3.2 in wide, sold online" value={v.notes ?? ""} onChange={set("notes")} /><p className="fine">You can send artwork after we reply. A rough logo is fine.</p></div>
+            <div className="f"><TextArea label="About your product" isOptional rows={4} htmlMaxLength={2000} placeholder="For example: 8 oz candle jar, 3.2 in wide, sold online" value={v.notes ?? ""} onChange={set("notes")} /><p className="fine">{v.design ? "Your box design is attached to this request. Send the logo file when we reply." : "You can send artwork after we reply. A rough logo is fine."}</p></div>
           </div></fieldset>}
           {step === 2 && <fieldset><legend tabIndex={-1}>Where should we send your quote?</legend><div className="fg">
             {contact}

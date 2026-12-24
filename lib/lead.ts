@@ -1,7 +1,7 @@
 /** Shared by the form and the API so both agree on fields and limits. */
 export const FIELDS = {
   type: ["Request", 20], product: ["Product", 80], quantity: ["Quantity", 20], l: ["Length", 12], w: ["Width", 12], h: ["Depth", 12], unit: ["Unit", 4],
-  material: ["Material", 60], finish: ["Finish", 200], notes: ["Notes", 2000], name: ["Name", 100], email: ["Email", 160], phone: ["Phone", 40], company: ["Company", 120],
+  material: ["Material", 60], finish: ["Finish", 200], notes: ["Notes", 2000], design: ["Box design (open this link)", 8000], name: ["Name", 100], email: ["Email", 160], phone: ["Phone", 40], company: ["Company", 120],
   country: ["Deliver to", 40], postcode: ["ZIP or postcode", 16], date: ["Preferred call date", 10], time: ["Preferred call time", 40], zone: ["Time zone", 60],
   address: ["Shipping address", 400], consent: ["Consent to use these details", 10],
   source: ["Found us through", 80], landing: ["First page visited", 120],

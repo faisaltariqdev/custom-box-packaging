@@ -33,7 +33,7 @@ export function Home({ h1, lead, ticks, popular, compare, faqs, steps, uk, extra
         <div className="tiles">{categories.map((c) => <PhotoCard key={c.slug} href={`/product-category/${c.slug}/`} src={img(c.image)} alt="" sizes="(max-width:640px) 48vw, (max-width:1000px) 48vw, 400px" title={c.short} text={inCategory(c.slug).slice(0, 3).map((p) => p.name.replace(/^Custom /, "").replace(/ Boxes$/, "")).join(", ")} />)}</div>
       </div></section>
       <section className="sec pale" id="build"><div className="wrap">
-        <Head eyebrow="Box designer" title="Design your box before you ask for a quote" text="Enter your product size. The designer works out the box, shows the fit in 3D and checks the shipping size." href="/tools/box-designer/" link="Open the full designer" />
+        <Head eyebrow="Box designer" title="Put your logo on a box and see it in 3D" text="Choose a box, add your logo, text or social icons to any side, and send the design to us or a friend on WhatsApp." href="/tools/box-designer/" link="Open the full designer" />
         <LazyBuilder uk={uk} />
       </div></section>
       <section className="sec"><div className="wrap"><Head eyebrow="Most requested" title={uk ? "Most requested by UK brands" : "Popular custom boxes with logo"} /><ProductGrid rail items={popular.map((s) => bySlug(s)!)} /></div></section>

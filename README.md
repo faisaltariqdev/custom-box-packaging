@@ -17,7 +17,7 @@ Website for Boxquent, a custom packaging manufacturer with a sales office in Mia
 
 | Tool | What it does | Path |
 | --- | --- | --- |
-| Box designer | 3D preview with size, fit, color, lettering, patterns and the buyer's own artwork | `/tools/box-designer/` |
+| Box designer | Logo, text, social icons and QR codes on any side of a 3D box, with multi-color designs, patterns, foil, finishes, a print check, an order sheet and sharing by link or WhatsApp | `/tools/box-designer/` |
 | Dieline generator | Full-size flat templates as PDF, SVG or DXF, with bleed and safe area on separate layers | `/tools/dieline-generator/` |
 | Artwork checker | Checks PDF, AI, SVG, PNG and JPG files for resolution, bleed, color mode and fonts. Files stay on the device | `/tools/artwork-checker/` |
 | Carton and pallet calculator | Boxes per carton and pallet, weight, volume and a 3D pallet view | `/tools/pallet-calculator/` |
@@ -120,6 +120,8 @@ Product, category and guide addresses stay as they were on the live site. `/uk/`
 | Carton and pallet sums | `lib/packing.ts` |
 | Videos: scripts, storyboards, upload dates | `lib/videos.ts` (then `npm run video-docs` rewrites `docs/VIDEO_BRIEF.md` and the draft captions) |
 | Video files and posters | `public/videos/` and `public/images/`, named as in `docs/VIDEO_BRIEF.md`. A video shows once its MP4 and WebM are both there; rebuild after adding them |
+| Box designer: multi-color designs | `lib/box-blocks.ts` |
+| Box designer: the design in each product picture, opened by "Customize this design" | `lib/box-templates.ts` |
 | Box designer: styles, fit allowances, carrier figures | `lib/box-design.ts` (check the carrier figures once a year) |
 | Fonts, colors and corner sizes | `theme/ycb.ts`, then `npm run theme`; page styles are in `app/globals.css` |
 

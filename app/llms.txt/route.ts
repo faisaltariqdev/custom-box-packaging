@@ -22,6 +22,7 @@ export function GET() {
     line("Pictures and videos", "/about-us/", "Product and process pictures are 3D renders of sample designs. The explainer videos are 3D illustrations with an AI-generated voice."),
     "## Common buyer questions",
     line("Which box do I need?", "/tools/box-selector/", "Three questions lead to a box type. The material selector then suggests a board."),
+    line("Where can I design a custom box with my logo online?", "/tools/box-designer/", "Free 3D box designer. Put a logo, text, social media icons and a QR code on any side, choose colors, multi-color designs, foil and finish, or start from the design in a product picture and change it. Check print quality and share the design by link or WhatsApp."),
     line("What size should the box be?", "/tools/box-designer/", "Enter the product size to see the box in 3D and check the fit."),
     line("Where can I get a dieline?", "/tools/dieline-generator/", "Free draft templates for five box styles as PDF, SVG or DXF. The factory confirms the final dieline."),
     line("Is my artwork ready to print?", "/tools/artwork-checker/", "Checks resolution, bleed, color mode and fonts in the browser. The file is not uploaded."),

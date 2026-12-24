@@ -4,10 +4,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { LinkButton } from "@/components/link-button";
-import { Banner, Crumbs, Faqs, H1, Head, JsonLd, ProductGrid, RenderNote, Table, Three } from "@/components/ui";
+import { Banner, Crumbs, designUrl, Faqs, H1, Head, JsonLd, ProductGrid, RenderNote, Table, Three } from "@/components/ui";
 import { catBySlug } from "@/lib/categories";
 import { industries } from "@/lib/industries";
 import { extra, make } from "@/lib/product-extra";
+import { Glyph } from "@/components/glyph";
 import { guides } from "@/lib/guides";
 import { bySlug, inCategory, products } from "@/lib/products";
 import { service } from "@/lib/schema";
@@ -31,20 +32,21 @@ export default async function Page({ params }: Props) {
   const related = [...same, ...["custom-mailer-boxes", "custom-rigid-boxes", "custom-box-inserts", "custom-labels-stickers", "custom-cosmetic-boxes"].map((s) => bySlug(s)!).filter((x) => x !== p && !same.includes(x))].slice(0, 4);
   const e = extra[p.slug], m = make[e.build], used = industries.filter((i) => i.products.includes(p.slug)), low = p.name.toLowerCase();
   const faqs: [string, string][] = [...p.faqs, [`What is the minimum order for ${low}?`, `${m.minimum} Send your size and rough quantity, and we will confirm it in your quote.`]];
-  const guide = guides.find((g) => g.related.includes(p.slug)) || guides[1];
+  const make1 = designUrl(p.slug), guide = guides.find((g) => g.related.includes(p.slug)) || guides[1];
   return (
     <>
       <div className="wrap">
         <Crumbs items={[["Products", "/all-products/"], [c.name, `/product-category/${c.slug}/`], [p.name, path]]} />
         <div className="pd">
-          <div><Pic className="shot" src={img(p.slug)} alt={`${p.name} with printed sample branding, 3D product render`} width={1000} height={1000} sizes="(max-width:640px) 92vw, 47vw" preload /><RenderNote /></div>
+          <div><div className="ph1"><Pic className="shot" src={img(p.slug)} alt={`${p.name} with printed sample branding, 3D product render`} width={1000} height={1000} sizes="(max-width:640px) 92vw, 47vw" preload />{make1 && <Link className="mk on" href={make1} prefetch={false} rel="nofollow"><Glyph name="pen" />Customize this design</Link>}</div><RenderNote /></div>
           <div><p className="eyebrow"><Link href={`/product-category/${c.slug}/`} prefetch={false}>{c.name}</Link></p><H1>{p.name}</H1><p className="lead">{p.answer}</p>
             <p className="also"><b>Also called:</b> {e.also.join(", ")}</p>
             <dl className="spec">
               {([["Made by", `${BRAND_NAME}, in-house`], ["Minimum", "Depends on size, material and print"], ["Size", "Made to your dimensions, in inches or millimeters"], ["Material", <>{p.stock}{badges(p.stock).map((b) => <Link key={b} className="tag" href="/compliance/#materials" prefetch={false}>{b}</Link>)}</>], ["Print", `Full color, ${print ? "one or both sides" : "outside, inside or both"}`], ["Finishes", "Matte or gloss lamination, foil, embossing, spot UV"], ["Price", "Quoted for your order"], ["Delivery", "United States and United Kingdom"]] as [string, ReactNode][]).map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}
             </dl>
-            <div className="row"><LinkButton label="Request a custom quote" variant="primary" size="lg" href={`/get-quote/?product=${p.slug}`} /><LinkButton label="Request a sample" size="lg" href={`/request-sample/?product=${p.slug}`} /></div>
-            <p className="fine">Prefer to talk? <Link href="/book-a-call/" prefetch={false}>Book a 15-minute call</Link>. Not sure of the size? <Link href="/tools/box-designer/" prefetch={false}>Try it in the 3D box designer</Link> or <Link href="/tools/dieline-generator/" prefetch={false}>make a free dieline</Link>.</p>
+            <div className="row"><LinkButton label="Request a custom quote" variant="primary" size="lg" href={`/get-quote/?product=${p.slug}`} />{make1 && <LinkButton label="Customize this design" size="lg" href={make1} />}</div>
+            {make1 && <p className="fine">Opens this box in the 3D designer with this design on it, ready to edit. Change anything and add your logo, or <Link href={`/tools/box-designer/?product=${p.slug}`} prefetch={false} rel="nofollow">start with a blank box</Link>.</p>}
+            <p className="fine">Prefer to talk? <Link href="/book-a-call/" prefetch={false}>Book a 15-minute call</Link>. Want to feel the board first? <Link href={`/request-sample/?product=${p.slug}`} prefetch={false}>Request a sample</Link>. Have a designer? <Link href="/tools/dieline-generator/" prefetch={false}>Make a free dieline</Link>.</p>
           </div>
         </div>
       </div>

@@ -45,7 +45,7 @@ export const toolLinks: [href: string, name: string, text: string][] = [
   ["/tools/dieline-generator/", "Dieline generator", "Enter a box size and download a flat template as PDF, SVG or DXF."],
   ["/tools/artwork-checker/", "Artwork checker", "Check a print file for resolution, bleed, color mode and fonts before you send it."],
   ["/tools/pallet-calculator/", "Carton and pallet calculator", "See how many boxes fit in a carton and on a pallet, with weight and volume."],
-  ["/tools/box-designer/", "Box designer", "Enter your product size, see the box in 3D and check the fit and shipping size."],
+  ["/tools/box-designer/", "Box designer", "Put your logo, text and icons on any side of a 3D box, then share it on WhatsApp."],
   ["/tools/material-selector/", "Material selector", "Choose a box type and see the board, flute and print method that usually suit it."],
   ["/tools/box-selector/", "Box selector", "Answer three questions and get a box category with matching products."],
   ["/tools/moq-estimator/", "MOQ tier guide", "Enter a quantity and material to see which order tier you fall into."],
