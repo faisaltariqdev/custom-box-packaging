@@ -1,0 +1,8 @@
+.pbadges{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pbadges{grid-template-columns:repeat(4,1fr)}
+.pbadges li{border-top:2px solid var(--gold,#b3925a);padding:18px 0 0}
+.pbadges h3{margin:0 0 6px;font-size:1.375rem;line-height:1.2}
+.pbadges p{margin:0 0 4px;color:var(--mute)}
+.pbadges a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.pbadges{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.pbadges{grid-template-columns:1fr}}

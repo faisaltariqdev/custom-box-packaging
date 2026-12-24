@@ -6,6 +6,7 @@ import { Journey } from "./hero-visuals";
 import "./hero.css";
 import { Process } from "./process";
 import { Banner, Faqs, GuideGrid, H1, Head, PhotoCard, ProductGrid, RenderNote, Table, Three } from "./ui";
+import { Promises } from "./promises";
 import { toolLinks } from "@/lib/tools";
 import { categories } from "@/lib/categories";
 import { guides } from "@/lib/guides";
@@ -47,6 +48,7 @@ export function Home({ h1, lead, ticks, popular, compare, faqs, steps, uk, extra
         { title: "Work it out yourself", body: <ul className="list">{toolLinks.map(([href, name]) => <li key={href}><Link href={href} prefetch={false}>{name}</Link></li>)}</ul> },
         { title: "Ask for the documents", body: <><p>See which packaging standards apply to you and whether a document is published for each.</p><p><Link href="/compliance/" prefetch={false}>Compliance</Link>, <Link href="/sustainability/" prefetch={false}>sustainability</Link> and <Link href="/case-studies/" prefetch={false}>case studies</Link></p></> },
       ]} /></div></section>
+      <Promises />
       <section className="sec pale"><div className="wrap"><Head eyebrow="Guides" title="Plan your packaging" href="/blog/" link="All guides" /><GuideGrid rail items={guides.slice(0, 3)} /></div></section>
       <section className="sec last"><div className="wrap"><Faqs faqs={faqs} /></div></section>
       <Banner />

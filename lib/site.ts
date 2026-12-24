@@ -13,7 +13,7 @@ export const site = {
   // [TODO: client to confirm] this page and add any other official profile. Never list a profile that has not been checked.
   profiles: ["https://www.facebook.com/youcustomboxes/"],
   /** Change a date only when that group of pages really changes. It feeds the sitemap, which Bing and Google use to decide what to crawl again. */
-  updated: { pages: "2026-12-23", products: "2026-12-23", categories: "2026-12-23" },
+  updated: { pages: "2026-12-24", products: "2026-12-24", categories: "2026-12-23" },
 };
 export const wa = (text = "Hi, I would like a quote for custom boxes.") => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const img = (slug: string) => `/images/products/${slug}.webp`;

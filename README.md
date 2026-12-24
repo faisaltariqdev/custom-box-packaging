@@ -1,6 +1,6 @@
-# You Custom Boxes website
+# Boxquent website
 
-Website for You Custom Boxes, a custom packaging manufacturer with a sales office in Miami that serves businesses in the United States and United Kingdom. Built with Next.js, React and TypeScript.
+Website for Boxquent, a custom packaging manufacturer with a sales office in Miami that serves businesses in the United States and United Kingdom. Built with Next.js, React and TypeScript.
 
 ![Homepage with the five manufacturing stages](docs/screenshots/home.jpg)
 
@@ -101,7 +101,7 @@ The product pictures are photo-realistic 3D renders of sample designs, not photo
 
 ## Positioning rules
 
-You Custom Boxes is presented as an in-house custom packaging manufacturer for US and UK businesses. Keep these rules when you edit copy: never publish a price; never publish one minimum order number, because the MOQ depends on the product; the main call to action is "Request a custom quote"; no reviews, certificates or turnaround times unless they are real.
+Boxquent is presented as an in-house custom packaging manufacturer for US and UK businesses. Keep these rules when you edit copy: never publish a price; never publish one minimum order number, because the MOQ depends on the product; the main call to action is "Request a custom quote"; no reviews, certificates or turnaround times unless they are real.
 
 Product, category and guide addresses stay as they were on the live site. `/uk/` and `/usa/` are single pages with facts for each market; do not copy product pages under them.
 
